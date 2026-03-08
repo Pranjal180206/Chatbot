@@ -1,122 +1,190 @@
-# AI Chatbot with Ollama & React
+# 🤖 AI Chatbot
 
-A modern, full-stack chatbot application that leverages a local large language model (LLM) for private, offline conversations. This project features a beautiful, AI-assisted streaming chat interface built with React and a robust API backend with Flask.
+A modern, full-stack AI chatbot powered by a **local LLM** via [Ollama](https://ollama.ai). All conversations stay private — no API keys, no cloud, no data leaving your machine.
 
-![Chatbot Interface](https://img.shields.io/badge/Interface-Modern%20%26%20Responsive-3A8FB7?style=for-the-badge)
-![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20Flask%20%7C%20Ollama-2A1B3D?style=for-the-badge)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.1-000000?logo=flask&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Gemma_3-purple)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Features
+---
 
-- Local AI Power: Utilizes Ollama and the `gemma3` model for 100% private, offline inference. No API keys or internet required after setup.
-- Real-Time Streaming: Experience the AI typing responses in real-time using Server-Sent Events (SSE) for a seamless and engaging user experience.
-- AI-Assisted Frontend Design: The entire user interface, including its modern color scheme, gradients, and responsive layout, was designed with the assistance of AI tools to ensure a professional and aesthetically pleasing result.
-- Responsive Design: A polished, dark-themed UI that looks great on desktop, tablet, and mobile devices.
-- Modern Chat UI: Features message bubbles, a typing indicator, and auto-scrolling to the latest message.
+## ✨ Features
 
-## Tech Stack
+| Feature | Description |
+|---------|-------------|
+| **Local AI Inference** | 100% offline — runs Gemma 3 via Ollama on your hardware |
+| **Real-Time Streaming** | Server-Sent Events deliver token-by-token responses |
+| **Modern Dark UI** | Glassmorphism, gradient accents, smooth animations |
+| **Responsive Design** | Optimized for desktop, tablet, and mobile |
+| **Modular Architecture** | Clean separation of concerns across frontend and backend |
+| **Configurable** | All settings via environment variables |
 
-- Frontend: React, JavaScript (ES6+), CSS3 with Custom Properties (Variables)
-- Backend: Flask (Python), Flask-CORS
-- AI Engine: Ollama (with `gemma3` model)
-- Communication: HTTP, Server-Sent Events (SSE) for streaming
+---
 
-## Prerequisites
+## 🏗️ Tech Stack
 
-Before you begin, ensure you have the following installed on your machine:
+| Layer | Technology |
+|-------|------------|
+| Frontend | React 18, CSS3 Custom Properties, Inter font |
+| Backend | Flask 3.1, Flask-CORS, python-dotenv |
+| AI Engine | Ollama (Gemma 3 model) |
+| Communication | HTTP + Server-Sent Events (SSE) |
 
-- **Node.js** (v16 or higher) & **npm** - [Download here](https://nodejs.org/)
-- **Python** (v3.8 or higher) & **pip** - [Download here](https://www.python.org/downloads/)
-- **Ollama** - [Download & Installation Guide](https://ollama.ai/)
+---
 
-## Installation & Setup
+## 📋 Prerequisites
 
-Follow these steps to get the project running locally.
+- **Node.js** ≥ 16 & **npm** — [nodejs.org](https://nodejs.org/)
+- **Python** ≥ 3.8 & **pip** — [python.org](https://www.python.org/downloads/)
+- **Ollama** — [ollama.ai](https://ollama.ai/)
 
-### 1. Clone the Repository
+---
+
+## 🚀 Installation
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Pranjal180206/chatbot.git
+cd chatbot
 ```
 
-### 2. Set Up the AI Backend (Ollama)
+### 2. Pull the AI model
 
-First, pull the required model using Ollama:
 ```bash
 ollama pull gemma3
 ```
 
-Then, start the Ollama service (it usually runs in the background after installation).
+### 3. Set up the backend
 
-### 3. Set Up the Python Backend
-
-#### 1. Navigate to the backend directory:
-``` bash
+```bash
 cd backend
-```
-
-#### 2. (Recommended) Create a virtual environment:
-```bash
 python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-```
 
-#### 3. Install Python dependencies:
-```bash
-pip install flask flask-cors ollama
-```
+# Windows
+.\venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
 
-#### 4. Run the Flask server:
-```bash
+pip install -r requirements.txt
+cp .env.example .env   # edit .env if needed
 python app.py
 ```
-The backend API will start on http://localhost:8000. Keep this terminal window open.
 
-### 4. Set Up the React Frontend
+The API server starts at **http://localhost:8000**.
 
-#### 1. Open a new terminal window and navigate to the frontend directory.
+### 4. Set up the frontend
+
+Open a **new terminal**:
+
 ```bash
-cd ../frontend
-```
-    
-#### 2. Install npm dependencies:
-```bash
+cd frontend
 npm install
-```
-
-#### 3. Start the development server:
-```bash
+cp .env.example .env.local   # edit if needed
 npm start
 ```
-The frontend will start on `http://localhost:3000` and should automatically open in your browser.
 
-## Usage
+The app opens at **http://localhost:3000**.
 
-1. Ensure both your backend (`http://localhost:8000)` and frontend (`http://localhost:3000`) servers are running.
+---
 
-2. Open your browser and go to `http://localhost:3000`.
+## ⚙️ Environment Variables
 
-3. Type a message in the input field at the bottom and press "Send" or hit `Enter`.
+### Backend (`backend/.env`)
 
-4. Watch as the AI streams its response back in real-time!
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `FLASK_DEBUG` | `false` | Enable Flask debug mode |
+| `FLASK_HOST` | `0.0.0.0` | Server bind address |
+| `FLASK_PORT` | `8000` | Server port |
+| `CORS_ORIGINS` | `http://localhost:3000` | Allowed CORS origins (comma-separated) |
+| `OLLAMA_HOST` | `http://localhost:11434` | Ollama API endpoint |
+| `MODEL_NAME` | `gemma3` | LLM model to use |
+| `MAX_PROMPT_LENGTH` | `4000` | Maximum allowed prompt length |
+| `SYSTEM_PROMPT` | *(built-in)* | System instruction for the AI |
 
-## Trade-Offs and Design Decisions
+### Frontend (`frontend/.env.local`)
 
-### 1. Language Choice
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `REACT_APP_API_URL` | `http://localhost:8000` | Backend API base URL |
 
-- Backend in Python (Flask) leverages Python’s ML ecosystem.
+---
 
-- Frontend in React for modular UI.
+## 📁 Project Structure
 
-- Trade-off: Two runtimes (Node.js and Python) increase deployment complexity.
+```
+chatbot/
+├── backend/
+│   ├── routes/
+│   │   ├── __init__.py        # Blueprint registration
+│   │   ├── chat.py            # POST /chat endpoint
+│   │   └── health.py          # GET /health endpoint
+│   ├── services/
+│   │   ├── __init__.py
+│   │   └── ollama_service.py  # Ollama LLM interaction layer
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── errors.py          # Custom exceptions & error handlers
+│   │   └── logger.py          # Structured logging setup
+│   ├── app.py                 # Application factory
+│   ├── config.py              # Environment-based configuration
+│   ├── requirements.txt       # Pinned Python dependencies
+│   └── .env.example
+├── frontend/
+│   ├── public/
+│   │   └── index.html         # SEO-optimized HTML shell
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ChatInput.js       # Input field + send button
+│   │   │   ├── MessageBubble.js   # Single message display
+│   │   │   ├── TypingIndicator.js # Animated typing dots
+│   │   │   └── WelcomeMessage.js  # Empty-state welcome
+│   │   ├── constants/
+│   │   │   └── index.js          # App-wide constants
+│   │   ├── hooks/
+│   │   │   └── useChat.js        # Chat state & logic hook
+│   │   ├── services/
+│   │   │   └── api.js            # Backend API service layer
+│   │   ├── utils/
+│   │   │   └── formatMessage.js  # Safe markdown formatter
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   ├── Chat.js               # Main chat orchestrator
+│   │   └── index.js
+│   ├── package.json
+│   └── .env.example
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-### 2. Separation of Concerns
+---
 
-- Independent frontend and backend allows scaling and flexibility.
+## 🔒 Security
 
-- Trade-off: Requires handling CORS and two separate dev servers.
+- **No `dangerouslySetInnerHTML`** — all message rendering uses safe React elements
+- **Input validation** — prompt length limits enforced on both client and server
+- **Scoped CORS** — configurable allowed origins (no wildcard in production)
+- **No exposed secrets** — all sensitive config via `.env` files (gitignored)
+- **Structured error responses** — no stack traces leak to the client
 
-### 3. Local Inference vs. External API
+---
 
-- Local inference avoids API costs and works offline.
+## 🛣️ Future Improvements
 
-- Trade-off: Resource heavy and harder to replicate across environments.
+- [ ] Conversation history persistence (localStorage or database)
+- [ ] Multi-turn context (send previous messages for coherent conversations)
+- [ ] Model selection dropdown (switch between Ollama models)
+- [ ] User authentication for multi-user deployments
+- [ ] Docker Compose for one-command deployment
+- [ ] End-to-end and unit test suites
+- [ ] Rate limiting on the chat endpoint
+- [ ] WebSocket upgrade for lower-latency streaming
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see [LICENSE](./LICENSE) for details.
